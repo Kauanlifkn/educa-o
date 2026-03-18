@@ -1,0 +1,264 @@
+/* style.css - Reset e Fontes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    user-select: none; /* Previne seleção de texto durante o arraste do mouse */
+}
+
+body {
+    background-color: #0f172a; /* Fundo escuro que estende além do canvas */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Evita reflexo de scroll em telas menores */
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    background: #000;
+}
+
+/* Canvas é preenchido no tamanho do container, configurado via JS */
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair; /* Cursor legal pra jogo de precisão */
+}
+
+/* Camada da Interface de Usuário por cima do Canvas */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Deixa os cliques passarem pro canvas... */
+}
+
+/* ... exceto onde explicitamente habilitarmos os botões/menus */
+.overlay-screen, .score-box, .attempts-box {
+    pointer-events: auto;
+}
+
+/* Top Panel */
+.top-panel {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.score-box, .attempts-box {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+#score, #attempts {
+    font-size: 1.8rem;
+    color: #38bdf8; /* Azul cyan bonito para destaque */
+    font-weight: 900;
+}
+#score { color: #facc15; } /* Amarelo/Dourado para pontos */
+
+/* Floating Text (Pontuação saltando) */
+#floating-text {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px #eab308, 0 5px 15px rgba(0,0,0,0.5);
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+}
+
+.animate-float {
+    animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, -10%); font-size: 1rem; }
+    20% { opacity: 1; transform: translate(-50%, -50%); font-size: 5rem; }
+    80% { opacity: 1; transform: translate(-50%, -80%); font-size: 4rem; }
+    100% { opacity: 0; transform: translate(-50%, -100%); font-size: 3rem; }
+}
+
+/* Efeito intenso para 10 pontos */
+.super-score {
+    color: #ef4444 !important;
+    text-shadow: 0 0 30px #f87171, 0 5px 15px rgba(0,0,0,0.8) !important;
+    animation: superFloatUp 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+}
+
+@keyframes superFloatUp {
+    0% { opacity: 0; transform: translate(-50%, -10%) scale(0.5) rotate(-10deg); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1.5) rotate(5deg); }
+    70% { opacity: 1; transform: translate(-50%, -70%) scale(1.2) rotate(-5deg); filter: hue-rotate(90deg); }
+    100% { opacity: 0; transform: translate(-50%, -100%) scale(1) rotate(0deg); }
+}
+
+/* Modal Screens */
+.overlay-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85); /* Dark overlay */
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    transition: opacity 0.5s;
+    pointer-events: auto;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.game-title {
+    font-size: 5rem;
+    color: white;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-shadow: 0px 10px 20px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.highlight {
+    color: #f97316; /* Laranja basquete */
+    text-shadow: 0 0 20px rgba(249, 115, 22, 0.6);
+}
+
+.game-over-text {
+    font-size: 4rem;
+    color: #ef4444; /* Vermelho final */
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 0px 10px 20px rgba(0,0,0,0.5);
+}
+
+.instructions-card, .score-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    color: #e2e8f0;
+    margin-bottom: 40px;
+    text-align: left;
+}
+.score-card {
+    text-align: center;
+}
+
+.instructions-card h2 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.instructions-card ul {
+    list-style: none;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.instructions-card li {
+    margin-bottom: 10px;
+}
+
+.points-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-right: 10px;
+    margin-top: 5px;
+    color: #000;
+}
+.pts-2 { background: #cbd5e1; } /* Cinza prata / Aço */
+.pts-5 { background: #38bdf8; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.3); } /* Azul mágico */
+.pts-10 { background: #facc15; box-shadow: 0 0 10px #facc15; } /* Dourado / Lendário */
+
+.score-card p {
+    font-size: 1.5rem;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.score-card h2 {
+    font-size: 5rem;
+    color: #facc15;
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
+}
+
+.primary-btn {
+    background: linear-gradient(to bottom right, #f97316, #ea580c);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(234, 88, 12, 0.4);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin: 0 auto;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(234, 88, 12, 0.6);
+    background: linear-gradient(to bottom right, #fb923c, #f97316);
+}
+
+.primary-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 5px 10px rgba(234, 88, 12, 0.4);
+}

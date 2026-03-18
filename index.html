@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyHoops - Jogo de Precisão</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonte Google Fonts para um visual moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas onde o jogo principal roda -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <!-- Painel Superior -->
+            <div class="top-panel">
+                <div class="score-box">
+                    <span>PONTOS: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="attempts-box">
+                    <span>TENTATIVAS: </span>
+                    <span id="attempts">5</span>
+                </div>
+            </div>
+
+            <!-- Efeito de Pontuação Centralizada (ex: +10!) -->
+            <div id="floating-text" class="hidden"></div>
+            
+            <!-- Tela Inicial e Instruções -->
+            <div id="start-screen" class="overlay-screen">
+                <h1 class="game-title">SKY<span class="highlight">HOOPS</span></h1>
+                <div class="instructions-card">
+                    <p style="text-align: center; color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <strong>Criadores:</strong> Kauan, Guilherme, Victor, Richard e Marcos
+                    </p>
+                    <h2>Como Jogar</h2>
+                    <ul>
+                        <li><strong>Objetivo:</strong> Faça o máximo de pontos arremessando nas cestas.</li>
+                        <li><strong>Controles:</strong> Clique e segure o mouse para mirar e carregar a força. Solte para lançar a bola!</li>
+                        <li><strong>Pontuação:</strong>
+                            <br><span class="points-badge pts-2">2 Pontos</span> Cesta Baixa
+                            <br><span class="points-badge pts-5">5 Pontos</span> Cesta Média
+                            <br><span class="points-badge pts-10">10 Pontos</span> Cesta Alta
+                        </li>
+                        <li>Você tem <strong>5 tentativas</strong>. Faça valer cada arremesso!</li>
+                    </ul>
+                    <button id="start-btn" class="primary-btn">JOGAR AGORA</button>
+                </div>
+            </div>
+
+            <!-- Tela de Game Over -->
+            <div id="game-over-screen" class="overlay-screen hidden">
+                <h1 class="game-over-text">FIM DE JOGO</h1>
+                <div class="score-card">
+                    <p>Pontuação Final</p>
+                    <h2 id="final-score">0</h2>
+                </div>
+                <button id="restart-btn" class="primary-btn">JOGAR NOVAMENTE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Principal -->
+    <script src="game.js"></script>
+</body>
+</html>
